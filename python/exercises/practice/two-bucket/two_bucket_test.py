@@ -40,6 +40,10 @@ class TwoBucketTest(unittest.TestCase):
     ):
         self.assertEqual(measure(2, 3, 3, "one"), (2, "two", 2))
 
+    # From Exercism Python (MIT), commit bc30916671a93fdc615e953aa401233ef6a7e220.
+    def test_measure_using_bucket_one_much_bigger_than_bucket_two(self):
+        self.assertEqual(measure(5, 1, 2, "one"), (6, "one", 1))
+
     def test_not_possible_to_reach_the_goal(self):
         with self.assertRaisesWithMessage(ValueError):
             measure(6, 15, 5, "one")

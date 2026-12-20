@@ -74,6 +74,27 @@ class ConnectTest(unittest.TestCase):
         winner = game.get_winner()
         self.assertEqual(winner, "X")
 
+    # From Exercism Python (MIT), commit bc30916671a93fdc615e953aa401233ef6a7e220.
+    def test_x_wins_with_left_hand_dead_end_fork(self):
+        game = ConnectGame(
+            """. . X .
+                X X . .
+                 . X X X
+                  O O O O"""
+        )
+        winner = game.get_winner()
+        self.assertEqual(winner, "X")
+
+    def test_x_wins_with_right_hand_dead_end_fork(self):
+        game = ConnectGame(
+            """. . X X
+                X X . .
+                 . X X .
+                  O O O O"""
+        )
+        winner = game.get_winner()
+        self.assertEqual(winner, "X")
+
     def test_o_wins_crossing_from_top_to_bottom(self):
         game = ConnectGame(
             """. O . .
